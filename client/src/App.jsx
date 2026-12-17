@@ -34,7 +34,7 @@ const AdminSettingsPage = lazy(() => import('./pages/admin/AdminSettingsPage'));
 
 function RouteFallback() {
   return (
-    <div className="flex min-h-[60vh] items-center justify-center bg-[#F7F4EE] text-xs uppercase tracking-[0.25em] text-[#594638]">
+    <div className="flex min-h-[60vh] items-center justify-center bg-[#171614] text-xs uppercase tracking-[0.25em] text-[#C6A77B]">
       Loading Gallery...
     </div>
   );

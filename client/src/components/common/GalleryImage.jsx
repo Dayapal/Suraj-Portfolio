@@ -15,12 +15,12 @@ export default function GalleryImage({
 
   return (
     <div
-      className={`relative overflow-hidden bg-[#EAE2D5]/60 ${aspectClass} ${className}`}
+      className={`relative overflow-hidden bg-[#25221F] ${aspectClass} ${className}`}
     >
       {!loaded && (
         <div
           aria-hidden="true"
-          className="absolute inset-0 animate-pulse bg-[#EAE2D5]"
+          className="absolute inset-0 animate-pulse bg-[#302A25]/80"
         />
       )}
       <img

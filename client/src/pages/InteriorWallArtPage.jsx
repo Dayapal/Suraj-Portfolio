@@ -6,6 +6,7 @@ import SeoHead from '../components/common/SeoHead';
 import Reveal from '../components/common/Reveal';
 import GalleryImage from '../components/common/GalleryImage';
 import BeforeAfterSlider from '../components/common/BeforeAfterSlider';
+import TiltCard3D from '../components/3d/TiltCard3D';
 import ContactCtaSection from '../sections/ContactCtaSection';
 
 const WALL_CATEGORIES = [
@@ -45,13 +46,13 @@ export default function InteriorWallArtPage() {
       <section className="pt-36 pb-16 lg:pt-44">
         <div className="mx-auto max-w-7xl px-6 lg:px-10">
           <Reveal>
-            <p className="text-xs uppercase tracking-[0.28em] text-[#A9684D]">
+            <p className="text-xs uppercase tracking-[0.28em] text-[#C6A77B]">
               Architectural Surface Design
             </p>
-            <h1 className="mt-4 max-w-4xl font-serif text-4xl sm:text-6xl leading-[1.08] text-[#242321]">
+            <h1 className="mt-4 max-w-4xl font-serif text-4xl sm:text-6xl leading-[1.08] text-[#FFFFFF]">
               Interior Wall Art &amp; Murals
             </h1>
-            <p className="mt-5 max-w-2xl text-base leading-relaxed text-[#594638]">
+            <p className="mt-5 max-w-2xl text-base leading-relaxed text-[#B7ADA0]">
               Site-specific hand-painted murals, breathable lime-wash textures,
               and sculpted 3D wall reliefs conceived for residences, hotels,
               restaurants, cafés, and executive spaces.
@@ -62,7 +63,7 @@ export default function InteriorWallArtPage() {
             {WALL_CATEGORIES.map((cat) => (
               <span
                 key={cat}
-                className="border border-[#594638]/20 bg-white/60 px-3.5 py-2 text-xs uppercase tracking-[0.16em] text-[#594638]"
+                className="glass-pill rounded-full px-4 py-2 text-xs uppercase tracking-[0.16em] text-[#F4EDE2]/90"
               >
                 {cat}
               </span>
@@ -72,53 +73,60 @@ export default function InteriorWallArtPage() {
       </section>
 
       {/* Interactive Before & After Comparison */}
-      <section className="bg-white/70 py-20 lg:py-28">
+      <section className="border-y border-white/[0.1] bg-[#25221F]/65 py-20 lg:py-28">
         <div className="mx-auto max-w-7xl px-6 lg:px-10">
           <Reveal>
             <div className="grid items-center gap-12 lg:grid-cols-12">
               <div className="lg:col-span-7">
-                <BeforeAfterSlider
-                  beforeImage={
-                    beforeAfterProject?.beforeImage || {
-                      url: '/images/placeholders/wall-before.jpg',
-                      alt: 'Plain bare living room wall before artwork',
+                <div className="glass-surface-strong rounded-2xl p-3">
+                  <BeforeAfterSlider
+                    beforeImage={
+                      beforeAfterProject?.beforeImage || {
+                        url: '/images/placeholders/wall-before.jpg',
+                        alt: 'Plain bare living room wall before artwork',
+                      }
                     }
-                  }
-                  afterImage={
-                    beforeAfterProject?.afterImage || {
-                      url: '/images/placeholders/wall-after.jpg',
-                      alt: 'Living room wall after 3D sculptural relief mural',
+                    afterImage={
+                      beforeAfterProject?.afterImage || {
+                        url: '/images/placeholders/wall-after.jpg',
+                        alt: 'Living room wall after 3D sculptural relief mural',
+                      }
                     }
-                  }
-                />
+                  />
+                </div>
               </div>
               <div className="lg:col-span-5 space-y-5">
-                <p className="text-xs uppercase tracking-[0.25em] text-[#A9684D]">
-                  Before &amp; After Transformation · Illustrative Study
+                <p className="text-xs uppercase tracking-[0.25em] text-[#C6A77B]">
+                  Before &amp; After Transformation · Studio Study
                 </p>
-                <h2 className="font-serif text-3xl sm:text-4xl text-[#242321]">
+                <h2 className="font-serif text-3xl sm:text-4xl text-[#FFFFFF]">
                   From Bare Plaster to Living Texture
                 </h2>
-                <p className="text-base leading-relaxed text-[#594638]">
+                <p className="text-base leading-relaxed text-[#B7ADA0]">
                   A blank feature wall holds quiet architectural potential. By
                   sculpting organic relief directly onto the wall plane and
-                  finishing with mineral terracotta washes, daylight turns the
+                  finishing with mineral pigment washes, daylight turns the
                   surface into an evolving artwork.
                 </p>
-                <ul className="space-y-2 text-sm text-[#594638]">
-                  <li>• Room Type: Living Room &amp; Feature Wall</li>
+                <ul className="glass-surface space-y-2.5 rounded-2xl p-5 text-sm text-[#F4EDE2]/90">
                   <li>
-                    • Techniques: Hand-carved sculptural plaster &amp; mineral
+                    <span className="text-[#C6A77B] mr-2">•</span>
+                    Room Type: Living Room &amp; Feature Wall
+                  </li>
+                  <li>
+                    <span className="text-[#C6A77B] mr-2">•</span>
+                    Techniques: Hand-carved sculptural plaster &amp; mineral
                     pigment washes
                   </li>
                   <li>
-                    • Custom Options: Scale, relief depth, and interior palette
+                    <span className="text-[#C6A77B] mr-2">•</span>
+                    Custom Options: Scale, relief depth, and interior palette
                     matching
                   </li>
                 </ul>
                 <Link
                   to="/contact?service=Interior+Wall+Painting"
-                  className="inline-flex items-center gap-3 bg-[#242321] px-7 py-3.5 text-xs uppercase tracking-[0.2em] text-white transition hover:bg-[#A9684D]"
+                  className="glass-cta-primary inline-flex items-center gap-3 rounded-full px-7 py-3.5 text-xs font-medium uppercase tracking-[0.2em]"
                 >
                   Discuss Your Wall Art Project{' '}
                   <ArrowRight className="h-4 w-4" />
@@ -152,37 +160,44 @@ export default function InteriorWallArtPage() {
           ].map((showcase, idx) => (
             <Reveal key={showcase.title}>
               <div className="grid items-center gap-12 lg:grid-cols-12">
-                <div
+                <TiltCard3D
+                  maxTilt={4}
                   className={`lg:col-span-7 ${
                     idx % 2 === 1 ? 'lg:order-2' : ''
                   }`}
                 >
-                  <GalleryImage
-                    src={showcase.image}
-                    alt={showcase.title}
-                    aspectClass="aspect-[16/10]"
-                  />
-                </div>
+                  <div className="gallery-frame rounded-2xl p-2.5">
+                    <div className="overflow-hidden rounded-xl">
+                      <GalleryImage
+                        src={showcase.image}
+                        alt={showcase.title}
+                        aspectClass="aspect-[16/10]"
+                      />
+                    </div>
+                  </div>
+                </TiltCard3D>
                 <div className="lg:col-span-5 space-y-4">
-                  <p className="text-xs uppercase tracking-[0.24em] text-[#A9684D]">
+                  <p className="text-xs uppercase tracking-[0.24em] text-[#C6A77B]">
                     {showcase.roomType}
                   </p>
-                  <h2 className="font-serif text-3xl text-[#242321]">
+                  <h2 className="font-serif text-3xl text-[#FFFFFF]">
                     {showcase.title}
                   </h2>
-                  <p className="text-base leading-relaxed text-[#594638]">
+                  <p className="text-base leading-relaxed text-[#B7ADA0]">
                     {showcase.description}
                   </p>
-                  <p className="text-xs uppercase tracking-[0.18em] text-[#594638]/80">
+                  <p className="glass-pill inline-block rounded-full px-4 py-1.5 text-xs uppercase tracking-[0.16em] text-[#F4EDE2]/85">
                     Technique: {showcase.technique}
                   </p>
-                  <Link
-                    to="/projects"
-                    className="inline-flex items-center gap-2 pt-2 text-xs uppercase tracking-[0.2em] text-[#A9684D] hover:text-[#242321]"
-                  >
-                    Explore Project Case Studies{' '}
-                    <ArrowRight className="h-3.5 w-3.5" />
-                  </Link>
+                  <div>
+                    <Link
+                      to="/projects"
+                      className="inline-flex items-center gap-2 pt-2 text-xs uppercase tracking-[0.2em] text-[#C6A77B] transition hover:text-[#D9BB91]"
+                    >
+                      Explore Project Case Studies{' '}
+                      <ArrowRight className="h-3.5 w-3.5" />
+                    </Link>
+                  </div>
                 </div>
               </div>
             </Reveal>

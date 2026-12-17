@@ -5,7 +5,7 @@ const DEFAULT_SETTINGS = {
   artistName: 'Suraj Manjhi',
   tagline: 'Artist | Sculptor | Painter | Interior Wall Artist',
   location: 'Arjangarh, Delhi, India',
-  heroTitle: 'Art That Gives Life to Spaces.',
+  heroTitle: 'Art Beyond Imagination.',
   heroSubtitle: 'Sculpture, Painting & Interior Wall Art.',
   heroImage: {
     url: '/images/placeholders/hero-atelier.jpg',

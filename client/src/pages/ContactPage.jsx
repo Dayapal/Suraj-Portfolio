@@ -124,6 +124,9 @@ export default function ContactPage() {
     ''
   );
 
+  const inputClasses =
+    'mt-2 w-full rounded-xl border border-white/[0.16] bg-white/[0.04] px-4 py-3 text-sm text-[#F4EDE2] placeholder:text-[#B7ADA0]/55 transition focus:border-[#C6A77B] focus:bg-white/[0.07] focus:outline-none';
+
   return (
     <>
       <SeoHead
@@ -135,34 +138,36 @@ export default function ContactPage() {
       <section className="pt-36 pb-24 lg:pt-44 lg:pb-32">
         <div className="mx-auto max-w-7xl px-6 lg:px-10">
           <Reveal>
-            <p className="text-xs uppercase tracking-[0.28em] text-[#A9684D]">
+            <p className="text-xs uppercase tracking-[0.28em] text-[#C6A77B]">
               Studio Inquiries
             </p>
-            <h1 className="mt-4 max-w-3xl font-serif text-4xl sm:text-6xl text-[#242321]">
+            <h1 className="mt-4 max-w-3xl font-serif text-4xl sm:text-6xl text-[#FFFFFF]">
               Let&apos;s Create Together
             </h1>
-            <p className="mt-5 max-w-2xl text-base leading-relaxed text-[#594638]">
+            <p className="mt-5 max-w-2xl text-base leading-relaxed text-[#B7ADA0]">
               Share your space, dimensions, or creative vision. Whether you are
               an interior designer, architect, homeowner, or collector, we
               welcome thoughtful collaborations.
             </p>
           </Reveal>
 
-          <div className="mt-14 grid gap-14 lg:grid-cols-12">
-            {/* Studio Details Column */}
-            <Reveal className="lg:col-span-4 space-y-8">
-              <div className="border-t border-[#594638]/20 pt-6">
-                <p className="text-xs uppercase tracking-[0.22em] text-[#A9684D]">
+          <div className="mt-14 grid gap-10 lg:grid-cols-12">
+            {/* Studio Details Glass Column */}
+            <Reveal className="lg:col-span-4 space-y-6">
+              <div className="glass-surface rounded-2xl p-6 space-y-4">
+                <p className="text-xs uppercase tracking-[0.22em] text-[#C6A77B]">
                   Artist &amp; Studio
                 </p>
-                <h2 className="mt-2 font-serif text-2xl text-[#242321]">
-                  {settings.artistName || 'Suraj Manjhi'}
-                </h2>
-                <p className="mt-1 text-sm text-[#594638]">
-                  {settings.tagline}
-                </p>
-                <div className="mt-4 flex items-start gap-2.5 text-sm text-[#242321]">
-                  <MapPin className="h-4 w-4 shrink-0 text-[#A9684D] mt-0.5" />
+                <div>
+                  <h2 className="font-serif text-2xl text-[#FFFFFF]">
+                    {settings.artistName || 'Suraj Manjhi'}
+                  </h2>
+                  <p className="mt-1 text-sm text-[#B7ADA0]">
+                    {settings.tagline}
+                  </p>
+                </div>
+                <div className="flex items-start gap-2.5 border-t border-white/[0.1] pt-4 text-sm text-[#F4EDE2]">
+                  <MapPin className="h-4 w-4 shrink-0 text-[#C6A77B] mt-0.5" />
                   <span>
                     {settings.contact?.studioAddressNote ||
                       settings.location ||
@@ -171,62 +176,62 @@ export default function ContactPage() {
                 </div>
               </div>
 
-              <div className="border-t border-[#594638]/20 pt-6 space-y-4 text-sm">
-                <p className="text-xs uppercase tracking-[0.22em] text-[#A9684D]">
+              <div className="glass-surface rounded-2xl p-6 space-y-4 text-sm">
+                <p className="text-xs uppercase tracking-[0.22em] text-[#C6A77B]">
                   Direct Contact Details
                 </p>
                 <div>
-                  <span className="block text-[11px] uppercase tracking-[0.18em] text-[#594638]/75">
+                  <span className="block text-[11px] uppercase tracking-[0.18em] text-[#B7ADA0]/75">
                     Email
                   </span>
                   {settings.contact?.email ? (
                     <a
                       href={`mailto:${settings.contact.email}`}
-                      className="text-[#242321] hover:text-[#A9684D]"
+                      className="mt-0.5 block text-[#F4EDE2] transition hover:text-[#D9BB91] break-all"
                     >
                       {settings.contact.email}
                     </a>
                   ) : (
-                    <span className="text-[#594638]/75 italic">
+                    <span className="mt-0.5 block text-[#B7ADA0]/70 italic">
                       Configurable via Admin Studio Settings
                     </span>
                   )}
                 </div>
 
                 <div>
-                  <span className="block text-[11px] uppercase tracking-[0.18em] text-[#594638]/75">
+                  <span className="block text-[11px] uppercase tracking-[0.18em] text-[#B7ADA0]/75">
                     Phone
                   </span>
                   {settings.contact?.phone ? (
                     <a
                       href={`tel:${settings.contact.phone}`}
-                      className="text-[#242321] hover:text-[#A9684D]"
+                      className="mt-0.5 block text-[#F4EDE2] transition hover:text-[#D9BB91]"
                     >
                       {settings.contact.phone}
                     </a>
                   ) : (
-                    <span className="text-[#594638]/75 italic">
+                    <span className="mt-0.5 block text-[#B7ADA0]/70 italic">
                       Configurable via Admin Studio Settings
                     </span>
                   )}
                 </div>
 
                 <div>
-                  <span className="block text-[11px] uppercase tracking-[0.18em] text-[#594638]/75">
+                  <span className="block text-[11px] uppercase tracking-[0.18em] text-[#B7ADA0]/75">
                     Instagram &amp; Location Map
                   </span>
-                  <div className="mt-1 flex flex-wrap gap-4">
+                  <div className="mt-1.5 flex flex-wrap gap-4">
                     {settings.socialLinks?.instagram ? (
                       <a
                         href={settings.socialLinks.instagram}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="underline decoration-[#A9684D] underline-offset-4 hover:text-[#A9684D]"
+                        className="text-[#F4EDE2] underline decoration-[#C6A77B] underline-offset-4 transition hover:text-[#D9BB91]"
                       >
                         Instagram
                       </a>
                     ) : (
-                      <span className="text-[#594638]/75 italic">
+                      <span className="text-[#B7ADA0]/70 italic">
                         Instagram link configurable in Admin
                       </span>
                     )}
@@ -235,7 +240,7 @@ export default function ContactPage() {
                         href={settings.contact.googleMapsUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="underline decoration-[#A9684D] underline-offset-4 hover:text-[#A9684D]"
+                        className="text-[#F4EDE2] underline decoration-[#C6A77B] underline-offset-4 transition hover:text-[#D9BB91]"
                       >
                         Open Google Maps
                       </a>
@@ -244,11 +249,11 @@ export default function ContactPage() {
                 </div>
               </div>
 
-              <div className="border border-[#594638]/15 bg-[#EAE2D5]/55 p-6">
-                <p className="text-xs uppercase tracking-[0.22em] text-[#A9684D]">
+              <div className="glass-surface-strong rounded-2xl p-6">
+                <p className="text-xs uppercase tracking-[0.22em] text-[#C6A77B]">
                   WhatsApp Inquiry
                 </p>
-                <p className="mt-2 text-sm leading-relaxed text-[#594638]">
+                <p className="mt-2 text-sm leading-relaxed text-[#B7ADA0]">
                   Prefer sharing room dimensions or inspiration quickly over
                   WhatsApp?
                 </p>
@@ -259,12 +264,12 @@ export default function ContactPage() {
                     )}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="mt-4 inline-flex items-center gap-2 bg-[#242321] px-5 py-3 text-xs uppercase tracking-[0.18em] text-white transition hover:bg-[#A9684D]"
+                    className="glass-cta-primary mt-4 inline-flex items-center gap-2 rounded-full px-5 py-3 text-xs font-medium uppercase tracking-[0.18em]"
                   >
                     <MessageCircle className="h-4 w-4" /> Message on WhatsApp
                   </a>
                 ) : (
-                  <p className="mt-3 text-xs italic text-[#594638]/80">
+                  <p className="mt-3 text-xs italic text-[#B7ADA0]/80">
                     WhatsApp number can be added in Admin Studio Settings to
                     activate one-click WhatsApp chat. Use the inquiry form
                     alongside in the meantime.
@@ -273,12 +278,12 @@ export default function ContactPage() {
               </div>
             </Reveal>
 
-            {/* Inquiry Form Column */}
+            {/* Glassmorphic Inquiry Form Column */}
             <Reveal delay={0.1} className="lg:col-span-8">
               <form
                 onSubmit={handleSubmit(onSubmit)}
                 noValidate
-                className="space-y-6 bg-white/80 p-8 sm:p-10 border border-[#594638]/12"
+                className="glass-surface-strong space-y-6 rounded-3xl p-7 sm:p-10"
               >
                 {/* Honeypot anti-spam field */}
                 <div className="hidden" aria-hidden="true">
@@ -295,9 +300,9 @@ export default function ContactPage() {
                 {submitState.status === 'success' && (
                   <div
                     role="status"
-                    className="flex items-start gap-3 border border-[#A9684D]/40 bg-[#F7F4EE] p-4 text-sm text-[#242321]"
+                    className="flex items-start gap-3 rounded-2xl border border-[#C6A77B]/50 bg-[#C6A77B]/15 p-4 text-sm text-[#F4EDE2]"
                   >
-                    <CheckCircle2 className="h-5 w-5 shrink-0 text-[#A9684D]" />
+                    <CheckCircle2 className="h-5 w-5 shrink-0 text-[#C6A77B]" />
                     <p>{submitState.message}</p>
                   </div>
                 )}
@@ -305,9 +310,9 @@ export default function ContactPage() {
                 {submitState.status === 'error' && (
                   <div
                     role="alert"
-                    className="flex items-start gap-3 border border-red-300 bg-red-50 p-4 text-sm text-red-900"
+                    className="flex items-start gap-3 rounded-2xl border border-red-400/40 bg-red-950/50 p-4 text-sm text-red-200"
                   >
-                    <AlertCircle className="h-5 w-5 shrink-0" />
+                    <AlertCircle className="h-5 w-5 shrink-0 text-red-300" />
                     <p>{submitState.message}</p>
                   </div>
                 )}
@@ -316,7 +321,7 @@ export default function ContactPage() {
                   <div>
                     <label
                       htmlFor="fullName"
-                      className="block text-xs uppercase tracking-[0.18em] text-[#594638]"
+                      className="block text-xs uppercase tracking-[0.18em] text-[#C6A77B]"
                     >
                       Full Name *
                     </label>
@@ -324,11 +329,11 @@ export default function ContactPage() {
                       id="fullName"
                       type="text"
                       {...register('fullName')}
-                      className="mt-2 w-full border-b border-[#594638]/30 bg-transparent py-2.5 text-sm text-[#242321] focus:border-[#A9684D] focus:outline-none"
+                      className={inputClasses}
                       placeholder="Your full name"
                     />
                     {errors.fullName && (
-                      <p className="mt-1 text-xs text-red-700">
+                      <p className="mt-1.5 text-xs text-red-300">
                         {errors.fullName.message}
                       </p>
                     )}
@@ -337,7 +342,7 @@ export default function ContactPage() {
                   <div>
                     <label
                       htmlFor="email"
-                      className="block text-xs uppercase tracking-[0.18em] text-[#594638]"
+                      className="block text-xs uppercase tracking-[0.18em] text-[#C6A77B]"
                     >
                       Email Address *
                     </label>
@@ -345,11 +350,11 @@ export default function ContactPage() {
                       id="email"
                       type="email"
                       {...register('email')}
-                      className="mt-2 w-full border-b border-[#594638]/30 bg-transparent py-2.5 text-sm text-[#242321] focus:border-[#A9684D] focus:outline-none"
+                      className={inputClasses}
                       placeholder="you@example.com"
                     />
                     {errors.email && (
-                      <p className="mt-1 text-xs text-red-700">
+                      <p className="mt-1.5 text-xs text-red-300">
                         {errors.email.message}
                       </p>
                     )}
@@ -358,7 +363,7 @@ export default function ContactPage() {
                   <div>
                     <label
                       htmlFor="phone"
-                      className="block text-xs uppercase tracking-[0.18em] text-[#594638]"
+                      className="block text-xs uppercase tracking-[0.18em] text-[#C6A77B]"
                     >
                       Phone Number *
                     </label>
@@ -366,11 +371,11 @@ export default function ContactPage() {
                       id="phone"
                       type="tel"
                       {...register('phone')}
-                      className="mt-2 w-full border-b border-[#594638]/30 bg-transparent py-2.5 text-sm text-[#242321] focus:border-[#A9684D] focus:outline-none"
+                      className={inputClasses}
                       placeholder="+91 ..."
                     />
                     {errors.phone && (
-                      <p className="mt-1 text-xs text-red-700">
+                      <p className="mt-1.5 text-xs text-red-300">
                         {errors.phone.message}
                       </p>
                     )}
@@ -379,14 +384,14 @@ export default function ContactPage() {
                   <div>
                     <label
                       htmlFor="serviceInterestedIn"
-                      className="block text-xs uppercase tracking-[0.18em] text-[#594638]"
+                      className="block text-xs uppercase tracking-[0.18em] text-[#C6A77B]"
                     >
                       Service Interested In *
                     </label>
                     <select
                       id="serviceInterestedIn"
                       {...register('serviceInterestedIn')}
-                      className="mt-2 w-full border-b border-[#594638]/30 bg-transparent py-2.5 text-sm text-[#242321] focus:border-[#A9684D] focus:outline-none"
+                      className={`obsidian-select ${inputClasses}`}
                     >
                       {SERVICE_OPTIONS.map((opt) => (
                         <option key={opt} value={opt}>
@@ -399,14 +404,14 @@ export default function ContactPage() {
                   <div>
                     <label
                       htmlFor="projectType"
-                      className="block text-xs uppercase tracking-[0.18em] text-[#594638]"
+                      className="block text-xs uppercase tracking-[0.18em] text-[#C6A77B]"
                     >
                       Project Type *
                     </label>
                     <select
                       id="projectType"
                       {...register('projectType')}
-                      className="mt-2 w-full border-b border-[#594638]/30 bg-transparent py-2.5 text-sm text-[#242321] focus:border-[#A9684D] focus:outline-none"
+                      className={`obsidian-select ${inputClasses}`}
                     >
                       {PROJECT_TYPES.map((type) => (
                         <option key={type} value={type}>
@@ -419,7 +424,7 @@ export default function ContactPage() {
                   <div>
                     <label
                       htmlFor="budgetRange"
-                      className="block text-xs uppercase tracking-[0.18em] text-[#594638]"
+                      className="block text-xs uppercase tracking-[0.18em] text-[#C6A77B]"
                     >
                       Estimated Budget Range (Optional)
                     </label>
@@ -427,7 +432,7 @@ export default function ContactPage() {
                       id="budgetRange"
                       type="text"
                       {...register('budgetRange')}
-                      className="mt-2 w-full border-b border-[#594638]/30 bg-transparent py-2.5 text-sm text-[#242321] focus:border-[#A9684D] focus:outline-none"
+                      className={inputClasses}
                       placeholder="Optional — quoted after design discussion"
                     />
                   </div>
@@ -436,7 +441,7 @@ export default function ContactPage() {
                 <div>
                   <label
                     htmlFor="projectDescription"
-                    className="block text-xs uppercase tracking-[0.18em] text-[#594638]"
+                    className="block text-xs uppercase tracking-[0.18em] text-[#C6A77B]"
                   >
                     Project Description *
                   </label>
@@ -444,11 +449,11 @@ export default function ContactPage() {
                     id="projectDescription"
                     rows={4}
                     {...register('projectDescription')}
-                    className="mt-2 w-full border border-[#594638]/25 bg-transparent p-3.5 text-sm text-[#242321] focus:border-[#A9684D] focus:outline-none"
+                    className={inputClasses}
                     placeholder="Share room dimensions, wall size, preferred medium or style, location, and desired timeline..."
                   />
                   {errors.projectDescription && (
-                    <p className="mt-1 text-xs text-red-700">
+                    <p className="mt-1.5 text-xs text-red-300">
                       {errors.projectDescription.message}
                     </p>
                   )}
@@ -457,21 +462,21 @@ export default function ContactPage() {
                 <div>
                   <label
                     htmlFor="referenceImages"
-                    className="block text-xs uppercase tracking-[0.18em] text-[#594638]"
+                    className="block text-xs uppercase tracking-[0.18em] text-[#C6A77B]"
                   >
                     Upload Reference Images (Optional · up to 5 images)
                   </label>
                   <label
                     htmlFor="referenceImages"
-                    className="mt-2 flex cursor-pointer items-center justify-between border border-dashed border-[#594638]/35 bg-[#F7F4EE]/60 px-4 py-4 text-sm text-[#594638] transition hover:border-[#A9684D]"
+                    className="mt-2 flex cursor-pointer items-center justify-between rounded-xl border border-dashed border-white/[0.24] bg-white/[0.04] px-4 py-4 text-sm text-[#B7ADA0] transition hover:border-[#C6A77B] hover:bg-white/[0.07]"
                   >
                     <span className="flex items-center gap-2.5">
-                      <Upload className="h-4 w-4 text-[#A9684D]" />
+                      <Upload className="h-4 w-4 text-[#C6A77B]" />
                       {files.length > 0
                         ? `${files.length} image(s) selected`
                         : 'Attach wall photos, room elevation, or inspiration images'}
                     </span>
-                    <span className="text-xs uppercase tracking-[0.16em] text-[#242321]">
+                    <span className="rounded-full border border-white/[0.16] px-3 py-1 text-[11px] uppercase tracking-[0.16em] text-[#F4EDE2]">
                       Browse
                     </span>
                   </label>
@@ -484,11 +489,11 @@ export default function ContactPage() {
                     className="sr-only"
                   />
                   {files.length > 0 && (
-                    <ul className="mt-2 flex flex-wrap gap-2 text-xs text-[#594638]">
+                    <ul className="mt-2.5 flex flex-wrap gap-2 text-xs text-[#F4EDE2]">
                       {files.map((file, idx) => (
                         <li
                           key={`${file.name}-${idx}`}
-                          className="bg-[#EAE2D5] px-2.5 py-1"
+                          className="glass-pill rounded-full px-3 py-1"
                         >
                           {file.name}
                         </li>
@@ -501,7 +506,7 @@ export default function ContactPage() {
                   <button
                     type="submit"
                     disabled={submitState.status === 'submitting'}
-                    className="inline-flex items-center justify-center bg-[#242321] px-9 py-4 text-xs uppercase tracking-[0.22em] text-[#F7F4EE] transition hover:bg-[#A9684D] disabled:opacity-60"
+                    className="glass-cta-primary inline-flex items-center justify-center rounded-full px-9 py-4 text-xs font-medium uppercase tracking-[0.22em] disabled:opacity-60"
                   >
                     {submitState.status === 'submitting'
                       ? 'Sending Inquiry...'

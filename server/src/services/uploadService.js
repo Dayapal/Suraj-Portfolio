@@ -55,6 +55,12 @@ export async function uploadImageFile(file, subFolder = 'general') {
     };
   }
 
+  if (process.env.VERCEL) {
+    throw new Error(
+      'Image uploads in serverless production require Cloudinary credentials (CLOUDINARY_CLOUD_NAME, CLOUDINARY_API_KEY, CLOUDINARY_API_SECRET).'
+    );
+  }
+
   // Local fallback storage when Cloudinary credentials are not yet configured
   const safeFolder = subFolder.replace(/[^a-zA-Z0-9_-]/g, '');
   const dir = await ensureUploadsDir(safeFolder);

@@ -8,9 +8,9 @@ const NAV_LINKS = [
   { to: '/', label: 'Home' },
   { to: '/about', label: 'About' },
   { to: '/gallery', label: 'Gallery' },
-  { to: '/sculptures', label: 'Sculptures' },
+  { to: '/sculptures', label: 'Sculpture' },
   { to: '/paintings', label: 'Paintings' },
-  { to: '/interior-wall-art', label: 'Wall Art' },
+  { to: '/interior-wall-art', label: 'Interior Art' },
   { to: '/services', label: 'Services' },
   { to: '/projects', label: 'Projects' },
   { to: '/contact', label: 'Contact' },
@@ -23,10 +23,8 @@ export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
 
-  const isHomeHero = pathname === '/' && !scrolled;
-
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 40);
+    const onScroll = () => setScrolled(window.scrollY > 36);
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
@@ -52,76 +50,89 @@ export default function Navbar() {
 
   return (
     <>
-      <header
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
-          isHomeHero
-            ? 'bg-gradient-to-b from-[#242321]/55 to-transparent text-[#F7F4EE]'
-            : 'bg-[#F7F4EE]/95 text-[#242321] border-b border-[#594638]/12 backdrop-blur-md'
-        }`}
-      >
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4 lg:px-10">
-          <Link
-            to="/"
-            className="group shrink-0 flex flex-col"
-            aria-label={`${settings.artistName} — Home`}
+      <header className="fixed top-0 left-0 right-0 z-50 transition-all duration-500">
+        <div
+          className={`mx-auto transition-all duration-500 ${
+            scrolled
+              ? 'max-w-7xl px-3 pt-3 sm:px-6'
+              : 'max-w-full px-0 pt-0'
+          }`}
+        >
+          <div
+            className={`mx-auto flex items-center justify-between transition-all duration-500 ${
+              scrolled
+                ? 'rounded-2xl border border-white/[0.16] bg-[#171614]/72 px-5 py-3.5 shadow-[0_20px_50px_-14px_rgba(0,0,0,0.65)] backdrop-blur-xl lg:px-7'
+                : 'max-w-7xl border-b border-white/[0.08] bg-gradient-to-b from-[#171614]/75 via-[#171614]/35 to-transparent px-6 py-4 lg:px-10'
+            }`}
           >
-            <span className="font-serif text-lg sm:text-xl tracking-[0.12em] uppercase">
-              {settings.artistName}
-            </span>
-            <span
-              className={`text-[10px] tracking-[0.26em] uppercase transition-colors ${
-                isHomeHero ? 'text-[#EAE2D5]/80' : 'text-[#594638]/80'
-              }`}
-            >
-              Arjangarh · Delhi
-            </span>
-          </Link>
-
-          <nav
-            aria-label="Primary Navigation"
-            className="hidden xl:flex items-center gap-5 2xl:gap-7 ml-8"
-          >
-            {NAV_LINKS.map((item) => (
-              <NavLink
-                key={item.to}
-                to={item.to}
-                end={item.to === '/'}
-                className={({ isActive }) =>
-                  `relative text-xs uppercase tracking-[0.18em] transition-colors py-1 ${
-                    isActive
-                      ? 'text-[#A9684D] font-medium'
-                      : isHomeHero
-                      ? 'text-[#F7F4EE]/90 hover:text-white'
-                      : 'text-[#242321]/80 hover:text-[#A9684D]'
-                  }`
-                }
-              >
-                {item.label}
-              </NavLink>
-            ))}
-          </nav>
-
-          <div className="flex items-center gap-4">
             <Link
-              to="/contact"
-              className={`hidden sm:inline-flex items-center px-5 py-2.5 text-[11px] uppercase tracking-[0.18em] transition ${
-                isHomeHero
-                  ? 'border border-[#F7F4EE]/50 text-[#F7F4EE] hover:bg-[#F7F4EE] hover:text-[#242321]'
-                  : 'border border-[#242321] text-[#242321] hover:bg-[#242321] hover:text-[#F7F4EE]'
-              }`}
+              to="/"
+              className="group shrink-0 flex flex-col"
+              aria-label={`${settings.artistName || 'Suraj Manjhi'} — Home`}
             >
-              Commission
+              <span className="font-serif text-lg sm:text-xl tracking-[0.16em] uppercase text-[#F4EDE2] transition-colors group-hover:text-[#D9BB91]">
+                {(settings.artistName || 'SURAJ MANJHI').toUpperCase()}
+              </span>
+              <span className="text-[9px] sm:text-[10px] tracking-[0.28em] uppercase text-[#C6A77B]/85">
+                Arjangarh · Delhi
+              </span>
             </Link>
 
-            <button
-              type="button"
-              onClick={() => setMobileOpen(true)}
-              aria-label="Open navigation menu"
-              aria-expanded={mobileOpen}
-              className="xl:hidden flex h-10 w-10 items-center justify-center rounded-full border border-current/25 transition hover:border-[#A9684D]"
+            <nav
+              aria-label="Primary Navigation"
+              className="hidden lg:flex items-center gap-4 xl:gap-6 ml-6"
             >
-              <Menu className="h-5 w-5" />
-            </button>
+              {NAV_LINKS.map((item) => (
+                <NavLink
+                  key={item.to}
+                  to={item.to}
+                  end={item.to === '/'}
+                  className={({ isActive }) =>
+                    `relative whitespace-nowrap py-1.5 text-[11px] uppercase tracking-[0.18em] transition-colors duration-300 ${
+                      isActive
+                        ? 'text-[#C6A77B] font-medium'
+                        : 'text-[#F4EDE2]/80 hover:text-[#D9BB91]'
+                    }`
+                  }
+                >
+                  {({ isActive }) => (
+                    <>
+                      <span>{item.label}</span>
+                      {isActive && (
+                        <motion.span
+                          layoutId="nav-active-indicator"
+                          transition={{
+                            type: 'spring',
+                            stiffness: 380,
+                            damping: 32,
+                          }}
+                          className="absolute inset-x-0 -bottom-0.5 h-px bg-gradient-to-r from-transparent via-[#C6A77B] to-transparent"
+                        />
+                      )}
+                    </>
+                  )}
+                </NavLink>
+              ))}
+            </nav>
+
+            <div className="flex items-center gap-3">
+              <Link
+                to="/contact"
+                className="hidden sm:inline-flex items-center rounded-full border border-[#C6A77B]/50 bg-white/[0.06] px-5 py-2 text-[11px] uppercase tracking-[0.2em] text-[#F4EDE2] backdrop-blur-md transition duration-300 hover:border-[#D9BB91] hover:bg-[#C6A77B] hover:text-[#171614]"
+              >
+                Start a Project
+              </Link>
+
+              <button
+                type="button"
+                onClick={() => setMobileOpen(true)}
+                aria-label="Open navigation menu"
+                aria-expanded={mobileOpen}
+                className="lg:hidden flex h-10 w-10 items-center justify-center rounded-full border border-white/[0.18] bg-white/[0.07] text-[#F4EDE2] backdrop-blur-md transition hover:border-[#C6A77B] hover:text-[#D9BB91]"
+              >
+                <Menu className="h-5 w-5" />
+              </button>
+            </div>
           </div>
         </div>
       </header>
@@ -132,26 +143,31 @@ export default function Navbar() {
             initial={prefersReduced ? false : { opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.35 }}
+            transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
             role="dialog"
             aria-modal="true"
             aria-label="Mobile Navigation"
-            className="fixed inset-0 z-[70] flex flex-col justify-between bg-[#242321] px-6 py-6 text-[#F7F4EE] overflow-y-auto"
+            className="fixed inset-0 z-[70] flex flex-col justify-between bg-[#171614]/92 px-6 py-6 text-[#F4EDE2] backdrop-blur-2xl overflow-y-auto"
           >
-            <div className="flex items-center justify-between">
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -top-24 right-0 h-80 w-80 rounded-full bg-[#C6A77B]/10 blur-3xl"
+            />
+
+            <div className="relative z-10 flex items-center justify-between border-b border-white/[0.12] pb-5">
               <div>
-                <p className="font-serif text-xl tracking-[0.12em] uppercase">
-                  {settings.artistName}
+                <p className="font-serif text-xl tracking-[0.16em] uppercase text-[#F4EDE2]">
+                  {(settings.artistName || 'SURAJ MANJHI').toUpperCase()}
                 </p>
-                <p className="text-[10px] tracking-[0.26em] uppercase text-[#EAE2D5]/60">
-                  {settings.location}
+                <p className="mt-0.5 text-[10px] tracking-[0.28em] uppercase text-[#C6A77B]">
+                  {settings.location || 'Arjangarh, Delhi, India'}
                 </p>
               </div>
               <button
                 type="button"
                 onClick={() => setMobileOpen(false)}
                 aria-label="Close navigation menu"
-                className="flex h-11 w-11 items-center justify-center rounded-full border border-white/20 text-white hover:border-[#A9684D]"
+                className="flex h-11 w-11 items-center justify-center rounded-full border border-white/[0.2] bg-white/[0.07] text-[#F4EDE2] transition hover:border-[#C6A77B] hover:text-[#D9BB91]"
               >
                 <X className="h-5 w-5" />
               </button>
@@ -159,38 +175,47 @@ export default function Navbar() {
 
             <nav
               aria-label="Mobile Menu Links"
-              className="my-10 flex flex-col gap-4"
+              className="relative z-10 my-8 flex flex-col gap-3"
             >
               {NAV_LINKS.map((item, idx) => (
-                <NavLink
+                <motion.div
                   key={item.to}
-                  to={item.to}
-                  end={item.to === '/'}
-                  onClick={() => setMobileOpen(false)}
-                  className={({ isActive }) =>
-                    `font-serif text-3xl sm:text-4xl transition ${
-                      isActive
-                        ? 'text-[#A9684D] italic'
-                        : 'text-[#F7F4EE] hover:text-[#EAE2D5]'
-                    }`
-                  }
+                  initial={prefersReduced ? false : { opacity: 0, x: -14 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ duration: 0.3, delay: idx * 0.035 }}
                 >
-                  <span className="mr-4 font-sans text-xs tracking-[0.2em] text-[#EAE2D5]/40">
-                    {String(idx + 1).padStart(2, '0')}
-                  </span>
-                  {item.label}
-                </NavLink>
+                  <NavLink
+                    to={item.to}
+                    end={item.to === '/'}
+                    onClick={() => setMobileOpen(false)}
+                    className={({ isActive }) =>
+                      `flex items-baseline rounded-xl px-3 py-2 font-serif text-2xl sm:text-3xl transition ${
+                        isActive
+                          ? 'bg-white/[0.07] text-[#C6A77B] italic border border-white/[0.14]'
+                          : 'text-[#F4EDE2] hover:text-[#D9BB91]'
+                      }`
+                    }
+                  >
+                    <span className="mr-4 font-sans text-[11px] tracking-[0.22em] text-[#C6A77B]/65">
+                      {String(idx + 1).padStart(2, '0')}
+                    </span>
+                    {item.label}
+                  </NavLink>
+                </motion.div>
               ))}
             </nav>
 
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-t border-white/10 pt-6 text-xs text-[#EAE2D5]/70">
-              <p>{settings.tagline}</p>
+            <div className="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-2xl border border-white/[0.14] bg-white/[0.06] p-5 text-xs text-[#B7ADA0]">
+              <p className="leading-relaxed">
+                {settings.tagline ||
+                  'Sculpture, Painting & Interior Wall Art.'}
+              </p>
               <Link
                 to="/contact"
                 onClick={() => setMobileOpen(false)}
-                className="inline-flex w-fit items-center border border-[#A9684D] bg-[#A9684D] px-5 py-2.5 uppercase tracking-[0.18em] text-white"
+                className="glass-cta-primary inline-flex w-fit shrink-0 items-center rounded-full px-6 py-3 text-[11px] font-medium uppercase tracking-[0.2em]"
               >
-                Let&apos;s Create Together
+                Start a Project
               </Link>
             </div>
           </motion.div>

@@ -32,17 +32,15 @@ export default function ProjectsPage() {
       <section className="pt-36 pb-16 lg:pt-44">
         <div className="mx-auto max-w-7xl px-6 lg:px-10">
           <Reveal>
-            <p className="text-xs uppercase tracking-[0.28em] text-[#A9684D]">
+            <p className="text-xs uppercase tracking-[0.28em] text-[#C6A77B]">
               Editorial Case Studies
             </p>
-            <h1 className="mt-4 font-serif text-4xl sm:text-6xl text-[#242321]">
+            <h1 className="mt-4 font-serif text-4xl sm:text-6xl text-[#FFFFFF]">
               Selected Projects
             </h1>
-            <p className="mt-5 max-w-2xl text-base leading-relaxed text-[#594638]">
+            <p className="mt-5 max-w-2xl text-base leading-relaxed text-[#B7ADA0]">
               An inside look at how sculpture, canvas, and wall art are
               conceptualized, materialized, and integrated into living spaces.
-              Illustrative case studies below can be updated with real project
-              documentation via Admin.
             </p>
           </Reveal>
         </div>
@@ -53,7 +51,7 @@ export default function ProjectsPage() {
           {loading ? (
             <div className="grid gap-10 md:grid-cols-2">
               {[1, 2].map((n) => (
-                <div key={n} className="h-96 animate-pulse bg-[#EAE2D5]" />
+                <div key={n} className="h-96 rounded-2xl animate-pulse bg-[#25221F]" />
               ))}
             </div>
           ) : (
@@ -61,52 +59,55 @@ export default function ProjectsPage() {
               const cover = getCoverImage(project);
               return (
                 <Reveal key={project._id}>
-                  <article className="grid items-center gap-10 border-t border-[#594638]/15 pt-14 lg:grid-cols-12 lg:gap-14">
+                  <article className="group grid items-center gap-10 border-t border-white/[0.12] pt-14 lg:grid-cols-12 lg:gap-14">
                     <TiltCard3D
-                      maxTilt={5}
+                      maxTilt={4}
                       className={`lg:col-span-7 ${
                         idx % 2 === 1 ? 'lg:order-2' : ''
                       }`}
                     >
                       <Link
                         to={`/projects/${project.slug}`}
-                        className="museum-frame p-3 block overflow-hidden"
+                        className="gallery-frame block overflow-hidden rounded-2xl p-2.5 transition group-hover:border-[#C6A77B]/45"
                         data-cursor="artwork"
                       >
-                        <GalleryImage
-                          src={cover?.url}
-                          alt={cover?.alt || project.title}
-                          aspectClass="aspect-[16/10]"
-                        />
+                        <div className="overflow-hidden rounded-xl">
+                          <GalleryImage
+                            src={cover?.url}
+                            alt={cover?.alt || project.title}
+                            aspectClass="aspect-[16/10]"
+                            imgClassName="group-hover:scale-[1.03]"
+                          />
+                        </div>
                       </Link>
                     </TiltCard3D>
 
                     <div className="lg:col-span-5 space-y-4">
-                      <p className="text-xs uppercase tracking-[0.24em] text-[#A9684D]">
+                      <p className="text-xs uppercase tracking-[0.24em] text-[#C6A77B]">
                         {project.category}
-                        {project.isPlaceholder ? ' · Placeholder Study' : ''}
+                        {project.isPlaceholder ? ' · Studio Case Study' : ''}
                       </p>
-                      <h2 className="font-serif text-3xl sm:text-4xl text-[#242321]">
+                      <h2 className="font-serif text-3xl sm:text-4xl text-[#FFFFFF]">
                         <Link
                           to={`/projects/${project.slug}`}
-                          className="hover:text-[#A9684D]"
+                          className="transition hover:text-[#D9BB91]"
                         >
                           {project.title}
                         </Link>
                       </h2>
-                      <p className="text-xs uppercase tracking-[0.18em] text-[#594638]">
+                      <p className="text-xs uppercase tracking-[0.18em] text-[#B7ADA0]/80">
                         {[project.roomOrSpaceType, project.location]
                           .filter(Boolean)
                           .join(' · ')}
                       </p>
-                      <p className="text-base leading-relaxed text-[#594638]">
+                      <p className="text-base leading-relaxed text-[#B7ADA0]">
                         {project.description}
                       </p>
                       <Link
                         to={`/projects/${project.slug}`}
-                        className="inline-flex items-center gap-3 pt-2 text-xs uppercase tracking-[0.22em] text-[#242321] hover:text-[#A9684D]"
+                        className="glass-pill inline-flex items-center gap-3 rounded-full px-5 py-2.5 text-xs uppercase tracking-[0.2em] text-[#F4EDE2] transition hover:border-[#C6A77B] hover:text-[#D9BB91]"
                       >
-                        Read Case Study <ArrowRight className="h-4 w-4" />
+                        Read Case Study <ArrowRight className="h-4 w-4 text-[#C6A77B]" />
                       </Link>
                     </div>
                   </article>

@@ -56,32 +56,32 @@ export default function PaintingsPage() {
         path="/paintings"
       />
 
-      <section className="pt-36 pb-16 lg:pt-44">
+      <section className="pt-36 pb-14 lg:pt-44">
         <div className="mx-auto max-w-7xl px-6 lg:px-10">
           <Reveal>
-            <p className="text-xs uppercase tracking-[0.28em] text-[#A9684D]">
+            <p className="text-xs uppercase tracking-[0.28em] text-[#C6A77B]">
               Pigment, Texture &amp; Canvas
             </p>
-            <h1 className="mt-4 font-serif text-4xl sm:text-6xl text-[#242321]">
+            <h1 className="mt-4 font-serif text-4xl sm:text-6xl text-[#FFFFFF]">
               Painting Art
             </h1>
-            <p className="mt-5 max-w-2xl text-base leading-relaxed text-[#594638]">
+            <p className="mt-5 max-w-2xl text-base leading-relaxed text-[#B7ADA0]">
               Original works on canvas spanning tactile impasto abstracts,
               contemporary minimalism, and traditional Indian heritage
               compositions tailored to collectors and curated interiors.
             </p>
           </Reveal>
 
-          <div className="mt-10 flex flex-wrap gap-2.5 border-b border-[#594638]/15 pb-6">
+          <div className="glass-surface mt-10 flex flex-wrap gap-2 rounded-2xl p-2.5 sm:p-3">
             {PAINTING_SUBCATEGORIES.map((tab) => (
               <button
                 key={tab}
                 type="button"
                 onClick={() => setActiveTab(tab)}
-                className={`px-4 py-2 text-xs uppercase tracking-[0.18em] transition ${
+                className={`rounded-full px-4 py-2 text-xs uppercase tracking-[0.18em] transition duration-300 ${
                   activeTab === tab
-                    ? 'bg-[#242321] text-[#F7F4EE]'
-                    : 'border border-[#594638]/20 text-[#594638] hover:border-[#A9684D]'
+                    ? 'bg-[#C6A77B] text-[#171614] font-medium'
+                    : 'text-[#B7ADA0] hover:bg-white/[0.06] hover:text-[#F4EDE2]'
                 }`}
               >
                 {tab}
@@ -98,73 +98,76 @@ export default function PaintingsPage() {
               const cover = getCoverImage(painting);
               return (
                 <Reveal key={painting._id} delay={idx * 0.05}>
-                  <article className="flex h-full flex-col justify-between border-b border-[#594638]/15 pb-8">
+                  <article className="group flex h-full flex-col justify-between border-b border-white/[0.1] pb-8">
                     <div>
-                      <TiltCard3D maxTilt={6}>
+                      <TiltCard3D maxTilt={5}>
                         <button
                           type="button"
                           onClick={() => setLightboxIdx(idx)}
-                          className="museum-frame p-3 block w-full overflow-hidden text-left"
+                          className="gallery-frame block w-full overflow-hidden rounded-2xl p-2.5 text-left transition group-hover:border-[#C6A77B]/45"
                           data-cursor="artwork"
                         >
-                          <GalleryImage
-                            src={cover?.url}
-                            alt={cover?.alt || painting.title}
-                            aspectClass="aspect-[4/5]"
-                          />
+                          <div className="overflow-hidden rounded-xl">
+                            <GalleryImage
+                              src={cover?.url}
+                              alt={cover?.alt || painting.title}
+                              aspectClass="aspect-[4/5]"
+                              imgClassName="group-hover:scale-[1.04]"
+                            />
+                          </div>
                         </button>
                       </TiltCard3D>
 
                       <div className="mt-5">
-                        <p className="text-[11px] uppercase tracking-[0.2em] text-[#A9684D]">
+                        <p className="text-[11px] uppercase tracking-[0.22em] text-[#C6A77B]">
                           {painting.subcategory || painting.category}
-                          {painting.isPlaceholder ? ' · Placeholder' : ''}
+                          {painting.isPlaceholder ? ' · Studio Study' : ''}
                         </p>
-                        <h2 className="mt-1.5 font-serif text-2xl text-[#242321]">
+                        <h2 className="mt-1.5 font-serif text-2xl text-[#FFFFFF]">
                           <Link
                             to={`/artwork/${painting.slug}`}
-                            className="hover:text-[#A9684D]"
+                            className="transition hover:text-[#D9BB91]"
                           >
                             {painting.title}
                           </Link>
                         </h2>
-                        <p className="mt-2.5 text-sm leading-relaxed text-[#594638]">
+                        <p className="mt-2.5 text-sm leading-relaxed text-[#B7ADA0]">
                           {painting.shortDescription || painting.description}
                         </p>
                       </div>
                     </div>
 
                     <div className="mt-6 space-y-4">
-                      <dl className="grid grid-cols-2 gap-3 border-t border-[#594638]/15 pt-4 text-xs">
+                      <dl className="glass-surface grid grid-cols-2 gap-3 rounded-xl p-4 text-xs">
                         <div>
-                          <dt className="uppercase tracking-[0.16em] text-[#594638]/70">
+                          <dt className="uppercase tracking-[0.16em] text-[#B7ADA0]/75">
                             Medium
                           </dt>
-                          <dd className="mt-0.5 text-[#242321]">
+                          <dd className="mt-0.5 text-[#F4EDE2]">
                             {painting.materials || 'Mixed Media on Canvas'}
                           </dd>
                         </div>
                         <div>
-                          <dt className="uppercase tracking-[0.16em] text-[#594638]/70">
+                          <dt className="uppercase tracking-[0.16em] text-[#B7ADA0]/75">
                             Dimensions
                           </dt>
-                          <dd className="mt-0.5 text-[#242321]">
+                          <dd className="mt-0.5 text-[#F4EDE2]">
                             {painting.dimensions || 'Custom Sizes'}
                           </dd>
                         </div>
                         <div>
-                          <dt className="uppercase tracking-[0.16em] text-[#594638]/70">
+                          <dt className="uppercase tracking-[0.16em] text-[#B7ADA0]/75">
                             Orientation
                           </dt>
-                          <dd className="mt-0.5 text-[#242321]">
+                          <dd className="mt-0.5 text-[#F4EDE2]">
                             {painting.orientation}
                           </dd>
                         </div>
                         <div>
-                          <dt className="uppercase tracking-[0.16em] text-[#594638]/70">
+                          <dt className="uppercase tracking-[0.16em] text-[#B7ADA0]/75">
                             Availability
                           </dt>
-                          <dd className="mt-0.5 text-[#242321]">
+                          <dd className="mt-0.5 text-[#C6A77B]">
                             {painting.availability}
                           </dd>
                         </div>
@@ -173,7 +176,7 @@ export default function PaintingsPage() {
                       <div className="flex items-center justify-between pt-1">
                         <Link
                           to={`/artwork/${painting.slug}`}
-                          className="text-xs uppercase tracking-[0.2em] text-[#242321] hover:text-[#A9684D]"
+                          className="text-xs uppercase tracking-[0.2em] text-[#F4EDE2] transition hover:text-[#D9BB91]"
                         >
                           Details
                         </Link>
@@ -181,7 +184,7 @@ export default function PaintingsPage() {
                           to={`/contact?service=${encodeURIComponent(
                             'Custom Painting'
                           )}&artwork=${encodeURIComponent(painting.title)}`}
-                          className="inline-flex items-center gap-1.5 text-xs uppercase tracking-[0.18em] text-[#A9684D] hover:text-[#242321]"
+                          className="inline-flex items-center gap-1.5 text-xs uppercase tracking-[0.18em] text-[#C6A77B] transition hover:text-[#D9BB91]"
                         >
                           Custom Order Inquiry{' '}
                           <ArrowRight className="h-3.5 w-3.5" />

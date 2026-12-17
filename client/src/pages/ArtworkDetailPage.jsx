@@ -45,11 +45,11 @@ export default function ArtworkDetailPage() {
     return (
       <div className="mx-auto max-w-7xl px-6 pt-36 pb-24 lg:px-10">
         <div className="grid gap-12 lg:grid-cols-12">
-          <div className="lg:col-span-7 aspect-[4/5] animate-pulse bg-[#EAE2D5]" />
+          <div className="lg:col-span-7 aspect-[4/5] rounded-2xl animate-pulse bg-[#25221F]" />
           <div className="lg:col-span-5 space-y-4">
-            <div className="h-8 w-3/4 animate-pulse bg-[#EAE2D5]" />
-            <div className="h-4 w-full animate-pulse bg-[#EAE2D5]" />
-            <div className="h-4 w-5/6 animate-pulse bg-[#EAE2D5]" />
+            <div className="h-8 w-3/4 rounded animate-pulse bg-[#25221F]" />
+            <div className="h-4 w-full rounded animate-pulse bg-[#25221F]" />
+            <div className="h-4 w-5/6 rounded animate-pulse bg-[#25221F]" />
           </div>
         </div>
       </div>
@@ -59,16 +59,18 @@ export default function ArtworkDetailPage() {
   if (error || !artwork) {
     return (
       <div className="mx-auto max-w-3xl px-6 pt-40 pb-28 text-center">
-        <h1 className="font-serif text-4xl text-[#242321]">
-          Artwork Not Found
-        </h1>
-        <p className="mt-4 text-[#594638]">{error}</p>
-        <Link
-          to="/gallery"
-          className="mt-8 inline-flex items-center gap-2 bg-[#242321] px-6 py-3 text-xs uppercase tracking-[0.2em] text-white"
-        >
-          <ArrowLeft className="h-4 w-4" /> Back to Gallery
-        </Link>
+        <div className="glass-surface rounded-3xl p-10">
+          <h1 className="font-serif text-4xl text-[#FFFFFF]">
+            Artwork Not Found
+          </h1>
+          <p className="mt-4 text-[#B7ADA0]">{error}</p>
+          <Link
+            to="/gallery"
+            className="glass-cta-primary mt-8 inline-flex items-center gap-2 rounded-full px-6 py-3 text-xs font-medium uppercase tracking-[0.2em]"
+          >
+            <ArrowLeft className="h-4 w-4" /> Back to Gallery
+          </Link>
+        </div>
       </div>
     );
   }
@@ -105,29 +107,31 @@ export default function ArtworkDetailPage() {
         <div className="mx-auto max-w-7xl px-6 lg:px-10">
           <Link
             to="/gallery"
-            className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.22em] text-[#594638] hover:text-[#A9684D]"
+            className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.22em] text-[#B7ADA0] transition hover:text-[#D9BB91]"
           >
-            <ArrowLeft className="h-3.5 w-3.5" /> Back to Gallery
+            <ArrowLeft className="h-3.5 w-3.5 text-[#C6A77B]" /> Back to Gallery
           </Link>
 
           <div className="mt-8 grid items-start gap-12 lg:grid-cols-12 lg:gap-16">
-            {/* Image Showcase */}
+            {/* Unobstructed Image Showcase */}
             <div className="lg:col-span-7 space-y-4">
-              <div className="relative group bg-[#EAE2D5]">
-                <GalleryImage
-                  src={currentImg?.url}
-                  alt={currentImg?.alt || artwork.title}
-                  aspectClass="aspect-[4/4]"
-                  eager
-                />
-                <button
-                  type="button"
-                  onClick={() => setLightboxOpen(true)}
-                  aria-label="Open full-screen artwork view"
-                  className="absolute right-4 bottom-4 inline-flex items-center gap-2 bg-[#242321]/80 px-4 py-2 text-xs uppercase tracking-[0.18em] text-white transition hover:bg-[#A9684D]"
-                >
-                  <Expand className="h-3.5 w-3.5" /> Full View
-                </button>
+              <div className="gallery-frame relative group rounded-2xl p-2.5 sm:p-3">
+                <div className="relative overflow-hidden rounded-xl bg-[#25221F]">
+                  <GalleryImage
+                    src={currentImg?.url}
+                    alt={currentImg?.alt || artwork.title}
+                    aspectClass="aspect-[4/4]"
+                    eager
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setLightboxOpen(true)}
+                    aria-label="Open full-screen artwork view"
+                    className="glass-surface-strong absolute right-4 bottom-4 inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs uppercase tracking-[0.18em] text-[#F4EDE2] transition hover:border-[#C6A77B] hover:bg-[#C6A77B] hover:text-[#171614]"
+                  >
+                    <Expand className="h-3.5 w-3.5" /> Full View
+                  </button>
+                </div>
               </div>
 
               {images.length > 1 && (
@@ -137,10 +141,10 @@ export default function ArtworkDetailPage() {
                       key={img._id || idx}
                       type="button"
                       onClick={() => setActiveImageIdx(idx)}
-                      className={`h-20 w-20 overflow-hidden border-2 transition ${
+                      className={`h-20 w-20 overflow-hidden rounded-xl border-2 transition ${
                         idx === activeImageIdx
-                          ? 'border-[#A9684D]'
-                          : 'border-transparent opacity-70 hover:opacity-100'
+                          ? 'border-[#C6A77B] shadow-[0_0_20px_rgba(198,167,123,0.3)]'
+                          : 'border-white/[0.12] opacity-65 hover:opacity-100'
                       }`}
                     >
                       <GalleryImage
@@ -155,73 +159,73 @@ export default function ArtworkDetailPage() {
               )}
             </div>
 
-            {/* Metadata & Storytelling */}
-            <div className="lg:col-span-5 space-y-7">
+            {/* Glass Metadata & Storytelling Panel */}
+            <div className="glass-surface lg:col-span-5 rounded-3xl p-7 sm:p-9 space-y-7">
               <div>
                 <div className="flex flex-wrap items-center gap-3">
-                  <span className="text-xs uppercase tracking-[0.24em] text-[#A9684D]">
+                  <span className="text-xs uppercase tracking-[0.24em] text-[#C6A77B]">
                     {artwork.category}
                   </span>
                   {artwork.isPlaceholder && (
-                    <span className="bg-[#EAE2D5] px-2.5 py-1 text-[10px] uppercase tracking-[0.18em] text-[#594638]">
-                      Illustrative Placeholder
+                    <span className="glass-pill rounded-full px-3 py-1 text-[10px] uppercase tracking-[0.18em] text-[#F4EDE2]/85">
+                      Studio Study
                     </span>
                   )}
                 </div>
-                <h1 className="mt-3 font-serif text-3xl sm:text-5xl text-[#242321]">
+                <h1 className="mt-3 font-serif text-3xl sm:text-5xl text-[#FFFFFF]">
                   {artwork.title}
                 </h1>
               </div>
 
-              <p className="text-base leading-relaxed text-[#594638]">
+              <p className="text-base leading-relaxed text-[#B7ADA0]">
                 {artwork.description}
               </p>
 
               {artwork.creationDetails && (
-                <div className="border-t border-[#594638]/15 pt-5">
-                  <p className="text-xs uppercase tracking-[0.22em] text-[#A9684D]">
+                <div className="border-t border-white/[0.12] pt-5">
+                  <p className="text-xs uppercase tracking-[0.22em] text-[#C6A77B]">
                     Craftsmanship &amp; Creation
                   </p>
-                  <p className="mt-2 text-sm leading-relaxed text-[#594638]">
+                  <p className="mt-2 text-sm leading-relaxed text-[#F4EDE2]/85">
                     {artwork.creationDetails}
                   </p>
                 </div>
               )}
 
-              <dl className="grid grid-cols-1 gap-4 border-y border-[#594638]/15 py-6 text-sm sm:grid-cols-2">
+              <dl className="grid grid-cols-1 gap-4 border-y border-white/[0.12] py-6 text-sm sm:grid-cols-2">
                 {artwork.materials && (
                   <div>
-                    <dt className="text-[11px] uppercase tracking-[0.2em] text-[#594638]/75">
+                    <dt className="text-[11px] uppercase tracking-[0.2em] text-[#B7ADA0]/80">
                       Materials / Medium
                     </dt>
-                    <dd className="mt-1 text-[#242321]">{artwork.materials}</dd>
+                    <dd className="mt-1 text-[#F4EDE2]">{artwork.materials}</dd>
                   </div>
                 )}
                 {artwork.dimensions && (
                   <div>
-                    <dt className="text-[11px] uppercase tracking-[0.2em] text-[#594638]/75">
+                    <dt className="text-[11px] uppercase tracking-[0.2em] text-[#B7ADA0]/80">
                       Dimensions
                     </dt>
-                    <dd className="mt-1 text-[#242321]">{artwork.dimensions}</dd>
+                    <dd className="mt-1 text-[#F4EDE2]">{artwork.dimensions}</dd>
                   </div>
                 )}
                 <div>
-                  <dt className="text-[11px] uppercase tracking-[0.2em] text-[#594638]/75">
+                  <dt className="text-[11px] uppercase tracking-[0.2em] text-[#B7ADA0]/80">
                     Orientation
                   </dt>
-                  <dd className="mt-1 text-[#242321]">{artwork.orientation}</dd>
+                  <dd className="mt-1 text-[#F4EDE2]">{artwork.orientation}</dd>
                 </div>
                 <div>
-                  <dt className="text-[11px] uppercase tracking-[0.2em] text-[#594638]/75">
+                  <dt className="text-[11px] uppercase tracking-[0.2em] text-[#B7ADA0]/80">
                     Availability
                   </dt>
-                  <dd className="mt-1 text-[#242321]">{artwork.availability}</dd>
+                  <dd className="mt-1 text-[#C6A77B]">{artwork.availability}</dd>
                 </div>
                 <div>
-                  <dt className="text-[11px] uppercase tracking-[0.2em] text-[#594638]/75">
+                  <dt className="text-[11px] uppercase tracking-[0.2em] text-[#B7ADA0]/80">
                     Customization
                   </dt>
-                  <dd className="mt-1 text-[#242321]">
+                  <dd className="mt-1 text-[#F4EDE2]">
                     {artwork.customizable
                       ? 'Custom sizes & palettes available'
                       : 'Original edition'}
@@ -229,17 +233,17 @@ export default function ArtworkDetailPage() {
                 </div>
                 {artwork.projectLocation && (
                   <div>
-                    <dt className="text-[11px] uppercase tracking-[0.2em] text-[#594638]/75">
+                    <dt className="text-[11px] uppercase tracking-[0.2em] text-[#B7ADA0]/80">
                       Context / Location
                     </dt>
-                    <dd className="mt-1 text-[#242321]">
+                    <dd className="mt-1 text-[#F4EDE2]">
                       {artwork.projectLocation}
                     </dd>
                   </div>
                 )}
               </dl>
 
-              <div className="flex flex-wrap gap-4 pt-2">
+              <div className="flex flex-wrap gap-4 pt-1">
                 <Link
                   to={`/contact?service=${encodeURIComponent(
                     artwork.category === 'Sculptures'
@@ -248,7 +252,7 @@ export default function ArtworkDetailPage() {
                       ? 'Wall Murals'
                       : 'Custom Painting'
                   )}&artwork=${encodeURIComponent(artwork.title)}`}
-                  className="inline-flex items-center gap-3 bg-[#242321] px-7 py-4 text-xs uppercase tracking-[0.22em] text-[#F7F4EE] transition hover:bg-[#A9684D]"
+                  className="glass-cta-primary inline-flex items-center gap-3 rounded-full px-7 py-4 text-xs font-medium uppercase tracking-[0.22em]"
                 >
                   Inquire / Commission Similar{' '}
                   <ArrowRight className="h-4 w-4" />
@@ -258,8 +262,8 @@ export default function ArtworkDetailPage() {
           </div>
 
           {related.length > 0 && (
-            <div className="mt-24 border-t border-[#594638]/15 pt-16">
-              <h2 className="font-serif text-3xl text-[#242321]">
+            <div className="mt-24 border-t border-white/[0.12] pt-16">
+              <h2 className="font-serif text-3xl text-[#FFFFFF]">
                 Related Works
               </h2>
               <div className="mt-10 grid gap-10 md:grid-cols-3">

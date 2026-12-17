@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
+import { motion, useReducedMotion } from 'framer-motion';
 import { api } from '../services/api';
 import SeoHead from '../components/common/SeoHead';
 import Reveal from '../components/common/Reveal';
@@ -8,21 +9,32 @@ import LightboxModal from '../components/common/LightboxModal';
 import ContactCtaSection from '../sections/ContactCtaSection';
 
 const CATEGORIES = [
-  'All Artwork',
-  'Sculptures',
-  'Paintings',
-  'Interior Wall Art',
-  'Wall Murals',
-  'Abstract Art',
-  'Traditional Art',
-  'Custom Projects',
+  { label: 'All Artwork', value: 'All Artwork' },
+  { label: 'Sculpture', value: 'Sculptures' },
+  { label: 'Painting', value: 'Paintings' },
+  { label: 'Interior Wall Art', value: 'Interior Wall Art' },
+  { label: 'Wall Murals', value: 'Wall Murals' },
+  { label: 'Abstract Art', value: 'Abstract Art' },
+  { label: 'Traditional Art', value: 'Traditional Art' },
+  { label: 'Custom Projects', value: 'Custom Projects' },
 ];
 
+function resolveCategoryParam(raw) {
+  if (!raw) return 'All Artwork';
+  const normalized = raw.trim().toLowerCase();
+  const match = CATEGORIES.find(
+    (c) =>
+      c.value.toLowerCase() === normalized ||
+      c.label.toLowerCase() === normalized
+  );
+  return match ? match.value : 'All Artwork';
+}
+
 export default function GalleryPage() {
+  const prefersReduced = useReducedMotion();
   const [searchParams, setSearchParams] = useSearchParams();
-  const initialCategory = searchParams.get('category') || 'All Artwork';
-  const [activeCategory, setActiveCategory] = useState(
-    CATEGORIES.includes(initialCategory) ? initialCategory : 'All Artwork'
+  const [activeCategory, setActiveCategory] = useState(() =>
+    resolveCategoryParam(searchParams.get('category'))
   );
   const [artworks, setArtworks] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -30,9 +42,7 @@ export default function GalleryPage() {
 
   useEffect(() => {
     const paramCat = searchParams.get('category');
-    if (paramCat && CATEGORIES.includes(paramCat)) {
-      setActiveCategory(paramCat);
-    }
+    setActiveCategory(resolveCategoryParam(paramCat));
   }, [searchParams]);
 
   useEffect(() => {
@@ -58,13 +68,13 @@ export default function GalleryPage() {
     return artworks.filter((item) => item.category === activeCategory);
   }, [artworks, activeCategory]);
 
-  const handleCategoryChange = (cat) => {
-    setActiveCategory(cat);
+  const handleCategoryChange = (catValue) => {
+    setActiveCategory(catValue);
     setLightboxIdx(-1);
-    if (cat === 'All Artwork') {
+    if (catValue === 'All Artwork') {
       setSearchParams({});
     } else {
-      setSearchParams({ category: cat });
+      setSearchParams({ category: catValue });
     }
   };
 
@@ -76,45 +86,44 @@ export default function GalleryPage() {
         path="/gallery"
       />
 
-      <section className="pt-36 pb-14 lg:pt-44">
+      <section className="pt-36 pb-12 lg:pt-44">
         <div className="mx-auto max-w-7xl px-6 lg:px-10">
           <Reveal>
-            <p className="text-xs uppercase tracking-[0.28em] text-[#A9684D]">
+            <p className="text-xs uppercase tracking-[0.28em] text-[#C6A77B]">
               Exhibition Archive
             </p>
-            <h1 className="mt-4 font-serif text-4xl sm:text-6xl text-[#242321]">
+            <h1 className="mt-4 font-serif text-4xl sm:text-6xl text-[#FFFFFF]">
               Artwork Gallery
             </h1>
-            <p className="mt-4 max-w-2xl text-base leading-relaxed text-[#594638]">
-              Explore works across sculpture, canvas painting, and architectural
-              wall art. Current entries marked as illustrative placeholders can
-              be replaced with new studio photographs at any time via the Admin
-              CMS.
+            <p className="mt-4 max-w-2xl text-base leading-relaxed text-[#B7ADA0]">
+              Explore curated works across sculpture, canvas painting, and
+              architectural wall art. Select any piece for an unobstructed
+              full-screen inspection or detailed studio specifications.
             </p>
           </Reveal>
 
-          {/* Category Filters */}
+          {/* Glass Category Filter Controls */}
           <div
             role="tablist"
             aria-label="Filter artwork by category"
-            className="mt-10 flex flex-wrap gap-2.5 border-b border-[#594638]/15 pb-6"
+            className="glass-surface mt-10 flex flex-wrap gap-2 rounded-2xl p-2.5 sm:p-3"
           >
             {CATEGORIES.map((category) => {
-              const selected = activeCategory === category;
+              const selected = activeCategory === category.value;
               return (
                 <button
-                  key={category}
+                  key={category.value}
                   role="tab"
                   aria-selected={selected}
                   type="button"
-                  onClick={() => handleCategoryChange(category)}
-                  className={`px-4 py-2 text-xs uppercase tracking-[0.18em] transition ${
+                  onClick={() => handleCategoryChange(category.value)}
+                  className={`rounded-full px-4 py-2 text-xs uppercase tracking-[0.18em] transition duration-300 ${
                     selected
-                      ? 'bg-[#242321] text-[#F7F4EE]'
-                      : 'border border-[#594638]/20 text-[#594638] hover:border-[#A9684D] hover:text-[#242321]'
+                      ? 'bg-[#C6A77B] text-[#171614] font-medium shadow-[0_8px_20px_-6px_rgba(198,167,123,0.5)]'
+                      : 'text-[#B7ADA0] hover:bg-white/[0.06] hover:text-[#F4EDE2]'
                   }`}
                 >
-                  {category}
+                  {category.label}
                 </button>
               );
             })}
@@ -128,26 +137,35 @@ export default function GalleryPage() {
             <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-3">
               {[1, 2, 3, 4, 5, 6].map((n) => (
                 <div key={n} className="space-y-3">
-                  <div className="aspect-[4/5] animate-pulse bg-[#EAE2D5]" />
-                  <div className="h-4 w-2/3 animate-pulse bg-[#EAE2D5]" />
+                  <div className="aspect-[4/5] rounded-2xl animate-pulse bg-[#25221F]" />
+                  <div className="h-4 w-2/3 rounded animate-pulse bg-[#25221F]" />
                 </div>
               ))}
             </div>
           ) : filteredArtworks.length === 0 ? (
-            <div className="border border-[#594638]/15 bg-white/60 p-12 text-center">
-              <p className="font-serif text-2xl text-[#242321]">
-                No artworks currently listed in {activeCategory}.
+            <div className="glass-surface rounded-2xl p-12 text-center">
+              <p className="font-serif text-2xl text-[#F4EDE2]">
+                No artworks currently listed in{' '}
+                {CATEGORIES.find((c) => c.value === activeCategory)?.label ||
+                  activeCategory}
+                .
               </p>
               <button
                 type="button"
                 onClick={() => handleCategoryChange('All Artwork')}
-                className="mt-5 inline-flex border border-[#242321] px-6 py-2.5 text-xs uppercase tracking-[0.2em] text-[#242321] hover:bg-[#242321] hover:text-white"
+                className="glass-cta-secondary mt-5 inline-flex rounded-full px-6 py-2.5 text-xs uppercase tracking-[0.2em]"
               >
                 Show All Artwork
               </button>
             </div>
           ) : (
-            <div className="masonry-grid">
+            <motion.div
+              key={activeCategory}
+              initial={prefersReduced ? false : { opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+              className="masonry-grid"
+            >
               {filteredArtworks.map((artwork, index) => (
                 <div key={artwork._id} className="masonry-item">
                   <ArtworkCard
@@ -163,7 +181,7 @@ export default function GalleryPage() {
                   />
                 </div>
               ))}
-            </div>
+            </motion.div>
           )}
         </div>
       </section>

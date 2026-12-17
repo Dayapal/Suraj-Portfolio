@@ -32,26 +32,26 @@ export default function CustomCursor() {
   if (!enabled) return null;
 
   const size =
-    hoverType === 'artwork' ? 64 : hoverType === 'link' ? 40 : 20;
+    hoverType === 'artwork' ? 68 : hoverType === 'link' ? 40 : 18;
 
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none fixed top-0 left-0 z-[90] hidden lg:flex items-center justify-center rounded-full border border-[#A9684D]/70 transition-[width,height,background-color,transform] duration-200 ease-out"
+      className="pointer-events-none fixed top-0 left-0 z-[90] hidden lg:flex items-center justify-center rounded-full border border-[#C6A77B]/75 backdrop-blur-[2px] transition-[width,height,background-color,border-color,transform] duration-200 ease-out"
       style={{
         width: size,
         height: size,
         transform: `translate3d(${pos.x - size / 2}px, ${pos.y - size / 2}px, 0)`,
         backgroundColor:
           hoverType === 'artwork'
-            ? 'rgba(169, 104, 77, 0.14)'
+            ? 'rgba(198, 167, 123, 0.16)'
             : hoverType === 'link'
-            ? 'rgba(36, 35, 33, 0.06)'
+            ? 'rgba(255, 255, 255, 0.08)'
             : 'transparent',
       }}
     >
       {hoverType === 'artwork' && (
-        <span className="text-[10px] font-medium uppercase tracking-[0.18em] text-[#242321]">
+        <span className="text-[10px] font-medium uppercase tracking-[0.2em] text-[#F4EDE2]">
           View
         </span>
       )}

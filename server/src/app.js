@@ -109,9 +109,9 @@ export function createApp() {
   app.use('/api/testimonials', testimonialRoutes);
   app.use('/api', adminAndSettingsRoutes);
 
-  // Serve built client in production if present
+  // Serve built client in production if present (handled by CDN on Vercel)
   const clientDistPath = path.resolve(__dirname, '../../client/dist');
-  if (env.nodeEnv === 'production') {
+  if (env.nodeEnv === 'production' && !process.env.VERCEL) {
     app.use(express.static(clientDistPath, { maxAge: '1d' }));
     app.get('*', (req, res, next) => {
       if (req.path.startsWith('/api') || req.path.startsWith('/uploads')) {

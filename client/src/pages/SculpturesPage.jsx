@@ -58,18 +58,18 @@ export default function SculpturesPage() {
         <div className="mx-auto max-w-7xl px-6 lg:px-10">
           <div className="grid items-center gap-12 lg:grid-cols-12">
             <Reveal className="lg:col-span-6">
-              <p className="text-xs uppercase tracking-[0.28em] text-[#A9684D]">
+              <p className="text-xs uppercase tracking-[0.28em] text-[#C6A77B]">
                 Three-Dimensional Craftsmanship
               </p>
-              <h1 className="mt-4 font-serif text-4xl sm:text-6xl text-[#242321]">
+              <h1 className="mt-4 font-serif text-4xl sm:text-6xl text-[#FFFFFF]">
                 Sculpture Art
               </h1>
-              <p className="mt-5 max-w-xl text-base leading-relaxed text-[#594638]">
+              <p className="mt-5 max-w-xl text-base leading-relaxed text-[#B7ADA0]">
                 From intimate pedestal forms to architectural focal pieces, each
                 sculpture is hand-modeled and finished in stone, clay,
                 terracotta, patinated bronze, or bespoke mixed media.
               </p>
-              <p className="mt-3 text-xs uppercase tracking-[0.2em] text-[#A9684D]">
+              <p className="mt-4 inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-[#C6A77B]">
                 Interactive 3D Studio Preview — Orbit &amp; Compare Finishes
               </p>
             </Reveal>
@@ -77,7 +77,7 @@ export default function SculpturesPage() {
             <Reveal delay={0.1} className="lg:col-span-6">
               <Suspense
                 fallback={
-                  <div className="h-[360px] dark-alcove animate-pulse" />
+                  <div className="h-[360px] rounded-2xl dark-alcove animate-pulse" />
                 }
               >
                 <Sculpture3DCanvas heightClass="h-[320px] sm:h-[380px]" />
@@ -85,16 +85,16 @@ export default function SculpturesPage() {
             </Reveal>
           </div>
 
-          <div className="mt-12 flex flex-wrap gap-2.5 border-b border-[#594638]/15 pb-6">
+          <div className="glass-surface mt-12 flex flex-wrap gap-2 rounded-2xl p-2.5 sm:p-3">
             {SCULPTURE_CATEGORIES.map((cat) => (
               <button
                 key={cat}
                 type="button"
                 onClick={() => setFilter(cat)}
-                className={`px-4 py-2 text-xs uppercase tracking-[0.18em] transition ${
+                className={`rounded-full px-4 py-2 text-xs uppercase tracking-[0.18em] transition duration-300 ${
                   filter === cat
-                    ? 'bg-[#242321] text-[#F7F4EE]'
-                    : 'border border-[#594638]/20 text-[#594638] hover:border-[#A9684D]'
+                    ? 'bg-[#C6A77B] text-[#171614] font-medium'
+                    : 'text-[#B7ADA0] hover:bg-white/[0.06] hover:text-[#F4EDE2]'
                 }`}
               >
                 {cat}
@@ -108,43 +108,47 @@ export default function SculpturesPage() {
         <div className="mx-auto max-w-7xl space-y-20 px-6 lg:px-10">
           {displayedList.map((item, idx) => (
             <Reveal key={item._id}>
-              <article className="grid items-center gap-10 border-b border-[#594638]/15 pb-16 lg:grid-cols-12 lg:gap-14">
+              <article className="grid items-center gap-10 border-b border-white/[0.1] pb-16 lg:grid-cols-12 lg:gap-14">
                 <div
                   className={`lg:col-span-7 ${
                     idx % 2 === 1 ? 'lg:order-2' : ''
                   }`}
                 >
                   <div className="grid gap-4 sm:grid-cols-12">
-                    <TiltCard3D maxTilt={5} className="sm:col-span-9">
+                    <TiltCard3D maxTilt={4} className="sm:col-span-9">
                       <button
                         type="button"
                         onClick={() => setLightboxIdx(idx)}
-                        className="museum-frame p-3 block w-full text-left"
+                        className="gallery-frame block w-full overflow-hidden rounded-2xl p-2.5 text-left transition hover:border-[#C6A77B]/45"
                         data-cursor="artwork"
                       >
-                        <GalleryImage
-                          src={item.images?.[0]?.url}
-                          alt={item.images?.[0]?.alt || item.title}
-                          aspectClass="aspect-[4/4]"
-                        />
+                        <div className="overflow-hidden rounded-xl">
+                          <GalleryImage
+                            src={item.images?.[0]?.url}
+                            alt={item.images?.[0]?.alt || item.title}
+                            aspectClass="aspect-[4/4]"
+                          />
+                        </div>
                       </button>
                     </TiltCard3D>
                     <div className="sm:col-span-3 flex sm:flex-col gap-3">
-                      <div className="museum-frame p-2 flex-1">
-                        <GalleryImage
-                          src={
-                            item.images?.[1]?.url ||
-                            '/images/placeholders/sculpture-decorative.jpg'
-                          }
-                          alt={`${item.title} detail view`}
-                          aspectClass="aspect-square"
-                        />
+                      <div className="gallery-frame flex-1 overflow-hidden rounded-2xl p-2">
+                        <div className="overflow-hidden rounded-xl">
+                          <GalleryImage
+                            src={
+                              item.images?.[1]?.url ||
+                              '/images/placeholders/sculpture-decorative.jpg'
+                            }
+                            alt={`${item.title} detail view`}
+                            aspectClass="aspect-square"
+                          />
+                        </div>
                       </div>
-                      <div className="hidden sm:flex flex-1 flex-col justify-end bg-[#1C1B19] p-4 text-xs text-[#EAE2D5]">
-                        <span className="uppercase tracking-[0.2em] text-[#C79367]">
+                      <div className="glass-surface hidden sm:flex flex-1 flex-col justify-end rounded-2xl p-4 text-xs text-[#F4EDE2]">
+                        <span className="uppercase tracking-[0.2em] text-[#C6A77B]">
                           Studio Craft
                         </span>
-                        <span className="mt-1">
+                        <span className="mt-1 text-[#B7ADA0]">
                           {item.customizable
                             ? 'Custom Scale Available'
                             : 'Original Work'}
@@ -155,46 +159,48 @@ export default function SculpturesPage() {
                 </div>
 
                 <div className="lg:col-span-5 space-y-5">
-                  <p className="text-xs uppercase tracking-[0.24em] text-[#A9684D]">
+                  <p className="text-xs uppercase tracking-[0.24em] text-[#C6A77B]">
                     {item.subcategory || 'Sculpture Art'}
-                    {item.isPlaceholder ? ' · Illustrative Placeholder' : ''}
+                    {item.isPlaceholder ? ' · Studio Study' : ''}
                   </p>
-                  <h2 className="font-serif text-3xl sm:text-4xl text-[#242321]">
+                  <h2 className="font-serif text-3xl sm:text-4xl text-[#FFFFFF]">
                     {item.title}
                   </h2>
-                  <p className="text-base leading-relaxed text-[#594638]">
+                  <p className="text-base leading-relaxed text-[#B7ADA0]">
                     {item.description}
                   </p>
-                  <dl className="grid grid-cols-2 gap-4 border-y border-[#594638]/15 py-4 text-sm">
+                  <dl className="glass-surface grid grid-cols-2 gap-4 rounded-2xl p-5 text-sm">
                     <div>
-                      <dt className="text-[11px] uppercase tracking-[0.18em] text-[#594638]/75">
+                      <dt className="text-[11px] uppercase tracking-[0.18em] text-[#B7ADA0]/75">
                         Material
                       </dt>
-                      <dd className="mt-1 text-[#242321]">
+                      <dd className="mt-1 text-[#F4EDE2]">
                         {item.materials || 'Custom Material Options'}
                       </dd>
                     </div>
                     <div>
-                      <dt className="text-[11px] uppercase tracking-[0.18em] text-[#594638]/75">
+                      <dt className="text-[11px] uppercase tracking-[0.18em] text-[#B7ADA0]/75">
                         Dimensions
                       </dt>
-                      <dd className="mt-1 text-[#242321]">
+                      <dd className="mt-1 text-[#F4EDE2]">
                         {item.dimensions || 'Made to Order'}
                       </dd>
                     </div>
-                    <div className="col-span-2">
-                      <dt className="text-[11px] uppercase tracking-[0.18em] text-[#594638]/75">
-                        Creation Details
-                      </dt>
-                      <dd className="mt-1 text-[#594638]">
-                        {item.creationDetails}
-                      </dd>
-                    </div>
+                    {item.creationDetails && (
+                      <div className="col-span-2 border-t border-white/[0.1] pt-3">
+                        <dt className="text-[11px] uppercase tracking-[0.18em] text-[#B7ADA0]/75">
+                          Creation Details
+                        </dt>
+                        <dd className="mt-1 text-[#B7ADA0]">
+                          {item.creationDetails}
+                        </dd>
+                      </div>
+                    )}
                   </dl>
-                  <div className="flex flex-wrap gap-4">
+                  <div className="flex flex-wrap gap-3 pt-1">
                     <Link
                       to={`/artwork/${item.slug}`}
-                      className="inline-flex items-center gap-2 bg-[#242321] px-6 py-3 text-xs uppercase tracking-[0.2em] text-white hover:bg-[#A9684D]"
+                      className="glass-cta-primary inline-flex items-center gap-2 rounded-full px-6 py-3 text-xs font-medium uppercase tracking-[0.2em]"
                     >
                       View Sculpture <ArrowRight className="h-3.5 w-3.5" />
                     </Link>
@@ -202,9 +208,9 @@ export default function SculpturesPage() {
                       to={`/contact?service=${encodeURIComponent(
                         'Custom Sculpture Design'
                       )}&artwork=${encodeURIComponent(item.title)}`}
-                      className="inline-flex items-center border border-[#242321] px-6 py-3 text-xs uppercase tracking-[0.2em] text-[#242321] hover:bg-[#242321] hover:text-white"
+                      className="glass-cta-secondary inline-flex items-center rounded-full px-6 py-3 text-xs uppercase tracking-[0.2em]"
                     >
-                      Commission Custom Sculpture
+                      Commission Sculpture
                     </Link>
                   </div>
                 </div>

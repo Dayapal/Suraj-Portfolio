@@ -10,7 +10,7 @@ export default function ScrollProgressBar() {
     <motion.div
       aria-hidden="true"
       style={{ scaleX: scrollYProgress }}
-      className="fixed top-0 left-0 right-0 z-[60] h-[2px] origin-left bg-gradient-to-r from-[#A9684D] via-[#C79367] to-[#A9684D]"
+      className="fixed top-0 left-0 right-0 z-[60] h-[2px] origin-left bg-gradient-to-r from-[#C6A77B] via-[#D9BB91] to-[#C6A77B]"
     />
   );
 }

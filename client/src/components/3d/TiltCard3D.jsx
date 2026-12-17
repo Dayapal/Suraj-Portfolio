@@ -60,10 +60,10 @@ export default function TiltCard3D({
         {glare && finePointer && !prefersReduced && (
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 z-20 transition-opacity duration-300"
+            className="pointer-events-none absolute inset-0 z-20 rounded-2xl transition-opacity duration-300"
             style={{
               opacity: glarePos.opacity,
-              background: `radial-gradient(circle at ${glarePos.x}% ${glarePos.y}%, rgba(255, 248, 236, 0.55), transparent 60%)`,
+              background: `radial-gradient(circle at ${glarePos.x}% ${glarePos.y}%, rgba(217, 187, 145, 0.24), transparent 60%)`,
             }}
           />
         )}

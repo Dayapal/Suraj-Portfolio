@@ -297,7 +297,7 @@ export default function Sculpture3DCanvas({
   if (webglUnsupported) {
     return (
       <div
-        className={`relative overflow-hidden border border-[#C79367]/30 bg-[#1C1B19] ${heightClass}`}
+        className={`relative overflow-hidden rounded-2xl border border-[#C6A77B]/30 bg-[#171614] ${heightClass}`}
       >
         <img
           src="/images/placeholders/sculpture-modern.jpg"
@@ -309,11 +309,11 @@ export default function Sculpture3DCanvas({
   }
 
   return (
-    <div className="relative overflow-hidden border border-[#C79367]/25 dark-alcove shadow-[0_32px_80px_-24px_rgba(0,0,0,0.55)]">
+    <div className="relative overflow-hidden rounded-2xl border border-white/[0.16] dark-alcove shadow-[0_32px_80px_-24px_rgba(0,0,0,0.65)]">
       {/* Top Studio Badge */}
-      <div className="pointer-events-none absolute top-4 left-5 right-5 z-10 flex items-center justify-between text-[10px] uppercase tracking-[0.24em] text-[#EAE2D5]/75">
+      <div className="pointer-events-none absolute top-4 left-5 right-5 z-10 flex items-center justify-between text-[10px] uppercase tracking-[0.24em] text-[#F4EDE2]/80">
         <span>Interactive 3D Studio Study</span>
-        <span className="inline-flex items-center gap-1.5 text-[#C79367]">
+        <span className="inline-flex items-center gap-1.5 text-[#C6A77B]">
           <RotateCw className="h-3 w-3" /> Drag to Orbit
         </span>
       </div>
@@ -326,7 +326,7 @@ export default function Sculpture3DCanvas({
       />
 
       {/* Interactive Finish & Form Controls */}
-      <div className="relative z-10 flex flex-wrap items-center justify-between gap-3 border-t border-white/10 bg-[#1C1B19]/85 px-4 py-3 backdrop-blur-md">
+      <div className="relative z-10 flex flex-wrap items-center justify-between gap-3 border-t border-white/[0.12] bg-white/[0.06] px-4 py-3 backdrop-blur-xl">
         <div className="flex flex-wrap items-center gap-2">
           {Object.entries(MATERIALS).map(([key, mat]) => {
             const active = materialKey === key;
@@ -338,8 +338,8 @@ export default function Sculpture3DCanvas({
                 title={mat.label}
                 className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[10px] uppercase tracking-[0.15em] transition ${
                   active
-                    ? 'border-[#C79367] bg-[#C79367]/20 text-white'
-                    : 'border-white/15 text-[#EAE2D5]/70 hover:border-white/40 hover:text-white'
+                    ? 'border-[#C6A77B] bg-[#C6A77B]/20 text-[#FFFFFF]'
+                    : 'border-white/[0.16] text-[#B7ADA0] hover:border-white/40 hover:text-[#F4EDE2]'
                 }`}
               >
                 <span
@@ -358,10 +358,10 @@ export default function Sculpture3DCanvas({
               key={key}
               type="button"
               onClick={() => setFormKey(key)}
-              className={`px-2.5 py-1 text-[10px] uppercase tracking-[0.16em] transition ${
+              className={`rounded-full px-2.5 py-1 text-[10px] uppercase tracking-[0.16em] transition ${
                 formKey === key
-                  ? 'bg-[#A9684D] text-white'
-                  : 'text-[#EAE2D5]/70 hover:text-white'
+                  ? 'bg-[#C6A77B] text-[#171614] font-medium'
+                  : 'text-[#B7ADA0] hover:text-[#F4EDE2]'
               }`}
             >
               {label.split(' ')[1] || label}

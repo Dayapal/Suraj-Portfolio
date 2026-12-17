@@ -44,7 +44,7 @@ export default function BeforeAfterSlider({
           if (e.key === 'ArrowLeft') setPosition((p) => Math.max(4, p - 5));
           if (e.key === 'ArrowRight') setPosition((p) => Math.min(96, p + 5));
         }}
-        className="relative aspect-[16/10] w-full cursor-ew-resize select-none overflow-hidden bg-[#EAE2D5]"
+        className="relative aspect-[16/10] w-full cursor-ew-resize select-none overflow-hidden rounded-xl bg-[#25221F]"
       >
         {/* After image (base layer) */}
         <img
@@ -67,26 +67,26 @@ export default function BeforeAfterSlider({
           />
         </div>
 
-        {/* Labels */}
-        <span className="pointer-events-none absolute top-4 left-4 bg-[#242321]/80 px-3 py-1.5 text-[11px] uppercase tracking-[0.16em] text-[#F7F4EE]">
+        {/* Glass Labels */}
+        <span className="glass-pill pointer-events-none absolute top-4 left-4 rounded-full px-3.5 py-1.5 text-[10px] uppercase tracking-[0.18em] text-[#F4EDE2]">
           {beforeLabel}
         </span>
-        <span className="pointer-events-none absolute top-4 right-4 bg-[#A9684D]/90 px-3 py-1.5 text-[11px] uppercase tracking-[0.16em] text-white">
+        <span className="pointer-events-none absolute top-4 right-4 rounded-full border border-[#C6A77B]/60 bg-[#171614]/75 px-3.5 py-1.5 text-[10px] uppercase tracking-[0.18em] text-[#D9BB91] backdrop-blur-md">
           {afterLabel}
         </span>
 
         {/* Divider line & handle */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute top-0 bottom-0 w-px bg-white shadow"
+          className="pointer-events-none absolute top-0 bottom-0 w-px bg-[#C6A77B]/85 shadow-[0_0_12px_rgba(198,167,123,0.6)]"
           style={{ left: `${position}%` }}
         >
-          <div className="absolute top-1/2 left-1/2 flex h-10 w-10 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-white/70 bg-[#242321]/85 text-white shadow-md">
-            <MoveHorizontal className="h-4 w-4" />
+          <div className="glass-surface-strong absolute top-1/2 left-1/2 flex h-10 w-10 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-[#C6A77B]/70 text-[#F4EDE2]">
+            <MoveHorizontal className="h-4 w-4 text-[#C6A77B]" />
           </div>
         </div>
       </div>
-      <p className="text-xs text-[#594638]">
+      <p className="text-xs text-[#B7ADA0]">
         Drag the handle or use Left / Right arrow keys to compare the bare surface and completed wall art.
       </p>
     </div>
