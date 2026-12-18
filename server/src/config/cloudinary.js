@@ -1,6 +1,5 @@
 import { v2 as cloudinary } from 'cloudinary';
 import { env } from './env.js';
-
 if (env.isCloudinaryConfigured()) {
   cloudinary.config({
     cloud_name: env.cloudinary.cloudName,
@@ -9,5 +8,4 @@ if (env.isCloudinaryConfigured()) {
     secure: true,
   });
 }
-
 export { cloudinary };
